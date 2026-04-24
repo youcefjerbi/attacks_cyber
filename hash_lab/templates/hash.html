@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card note">
+  <h2>Hash Input with SHA-2 and SHA-3</h2>
+  <p>Enter any text and compute multiple one-way digests.</p>
+</div>
+
+<div class="card">
+  <form method="post">
+    <label>Input text</label><br>
+    <textarea name="text" placeholder="Type or paste text">{{ text }}</textarea><br>
+    <button type="submit">Compute Hashes</button>
+  </form>
+</div>
+
+{% if hashes %}
+<div class="card">
+  <h3>Hash outputs (hex)</h3>
+  <table>
+    <thead>
+      <tr><th>Algorithm</th><th>Digest</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>SHA-256</td><td><code>{{ hashes.sha256 }}</code></td></tr>
+      <tr><td>SHA-512</td><td><code>{{ hashes.sha512 }}</code></td></tr>
+      <tr><td>SHA3-256</td><td><code>{{ hashes.sha3_256 }}</code></td></tr>
+      <tr><td>SHA3-512</td><td><code>{{ hashes.sha3_512 }}</code></td></tr>
+    </tbody>
+  </table>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card warn">
+  <h2>Authenticity Violation</h2>
+  <p>The app trusts identity from <code>X-User</code> request header without cryptographic verification.</p>
+</div>
+
+<div class="card">
+  <h3>Identity handling result</h3>
+  <p>Claimed user header: <code>{{ claimed_user }}</code></p>
+  <p>Claimed signature header: <code>{{ signature }}</code></p>
+  <p>Trusted identity used by app: <strong>{{ trusted_identity }}</strong></p>
+  <p>Anyone who can send custom headers can impersonate another user in this design.</p>
+</div>
+
+<div class="card">
+  <h3>Try locally with curl</h3>
+  <code>curl -H "X-User: admin" -H "X-Signature: fake" http://127.0.0.1:5002/authenticity</code>
+</div>
+{% endblock %}

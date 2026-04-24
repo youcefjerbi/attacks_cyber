@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Target Origin</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem auto; max-width: 860px; line-height: 1.45; }
+    .card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+    code { background: #f4f4f4; padding: 0.2rem 0.35rem; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Target App (Origin A)</h1>
+  <div class="card">
+    <p><strong>Origin:</strong> <code>http://127.0.0.1:5003</code></p>
+    <p>This is the "victim" app used to demonstrate Same-Origin Policy behavior.</p>
+  </div>
+
+  <div class="card">
+    <h3>Endpoints</h3>
+    <ul>
+      <li><a href="/api/secret">/api/secret</a> (no CORS, sensitive)</li>
+      <li><a href="/api/public">/api/public</a> (CORS enabled for comparison)</li>
+      <li><a href="/profile?user=alice">/profile?user=alice</a> (simple HTML page)</li>
+    </ul>
+  </div>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card safe">
+  <h2>Reflected XSS - Safe</h2>
+  <p>This page escapes input before rendering.</p>
+  <form method="get" action="{{ url_for('reflected_safe') }}">
+    <label for="q">Try payload:</label><br>
+    <input id="q" name="q" style="width:100%;" value="{{ request.args.get('q', '') }}">
+    <button type="submit">Render</button>
+  </form>
+</div>
+
+<div class="card">
+  <h3>Rendered Output (escaped)</h3>
+  <div>{{ query }}</div>
+</div>
+{% endblock %}

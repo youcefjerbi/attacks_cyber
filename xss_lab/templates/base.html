@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XSS Lab</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem auto; max-width: 900px; line-height: 1.5; }
+    code { background: #f5f5f5; padding: 0.2rem 0.4rem; border-radius: 4px; }
+    .card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+    .danger { border-left: 4px solid #c0392b; padding-left: 0.75rem; }
+    .safe { border-left: 4px solid #27ae60; padding-left: 0.75rem; }
+    a { margin-right: 1rem; }
+    textarea { width: 100%; min-height: 100px; }
+    button { padding: 0.5rem 0.75rem; margin-top: 0.5rem; }
+    ul { padding-left: 1.2rem; }
+  </style>
+</head>
+<body>
+  <h1>XSS Test Lab (Local)</h1>
+  <p>
+    <a href="{{ url_for('home') }}">Home</a>
+    <a href="{{ url_for('reflected_vulnerable') }}">Reflected Vulnerable</a>
+    <a href="{{ url_for('reflected_safe') }}">Reflected Safe</a>
+    <a href="{{ url_for('stored') }}">Stored Vulnerable</a>
+    <a href="{{ url_for('stored_safe') }}">Stored Safe</a>
+  </p>
+  {% block content %}{% endblock %}
+</body>
+</html>

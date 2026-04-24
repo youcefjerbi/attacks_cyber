@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card note">
+  <h2>Asymmetric Encryption (Public / Private Keys)</h2>
+  <p>Anyone with the public key can encrypt. Only the private key holder can decrypt.</p>
+  <p><strong>Public key (shareable):</strong></p>
+  <pre>{{ public_key_pem }}</pre>
+</div>
+
+<div class="card">
+  <h3>Encrypt message with public key</h3>
+  <form method="post">
+    <input type="hidden" name="action" value="encrypt">
+    <label>Plaintext</label>
+    <textarea name="message" placeholder="Type a message">{{ message }}</textarea>
+    <button type="submit">Encrypt</button>
+  </form>
+  {% if ciphertext_b64 %}
+    <p><strong>Ciphertext (Base64):</strong></p>
+    <pre>{{ ciphertext_b64 }}</pre>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h3>Decrypt with private key</h3>
+  <form method="post">
+    <input type="hidden" name="action" value="decrypt">
+    <label>Ciphertext (Base64)</label>
+    <textarea name="ciphertext" placeholder="Paste Base64 ciphertext">{{ ciphertext_input }}</textarea>
+    <button type="submit">Decrypt</button>
+  </form>
+  {% if decrypted %}
+    <p><strong>Decrypted plaintext:</strong></p>
+    <pre>{{ decrypted }}</pre>
+  {% endif %}
+  {% if error %}
+    <p><strong>{{ error }}</strong></p>
+  {% endif %}
+</div>
+{% endblock %}

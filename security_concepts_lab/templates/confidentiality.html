@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card warn">
+  <h2>Confidentiality Violation</h2>
+  <p>Anyone visiting this page can read payroll data with no authentication or authorization.</p>
+</div>
+
+<div class="card">
+  <h3>Exposed payroll table</h3>
+  <table>
+    <thead>
+      <tr><th>Employee</th><th>Salary</th></tr>
+    </thead>
+    <tbody>
+      {% for row in payroll %}
+      <tr>
+        <td>{{ row.employee }}</td>
+        <td>${{ row.salary }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

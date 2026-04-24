@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card warn">
+  <h2>Integrity Violation</h2>
+  <p>Any visitor can alter student grades. There is no permission check before update.</p>
+</div>
+
+<div class="card">
+  <h3>Modify grade</h3>
+  <form method="post">
+    <label>Student (alice, bob, charlie)</label>
+    <input name="student" required>
+    <label>New grade (0-20)</label>
+    <input name="grade" required>
+    <button type="submit">Update</button>
+  </form>
+  {% if message %}
+  <p><strong>{{ message }}</strong></p>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h3>Current grades</h3>
+  <table>
+    <thead>
+      <tr><th>Student</th><th>Grade</th></tr>
+    </thead>
+    <tbody>
+      {% for student, grade in grades.items() %}
+      <tr><td>{{ student }}</td><td>{{ grade }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

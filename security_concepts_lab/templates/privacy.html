@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card warn">
+  <h2>Privacy Violation</h2>
+  <p>This form collects unnecessary sensitive data and publishes all submissions to any visitor.</p>
+</div>
+
+<div class="card">
+  <h3>Over-collect personal data</h3>
+  <form method="post">
+    <label>Name</label>
+    <input name="name" required>
+    <label>Email</label>
+    <input name="email" required>
+    <label>Date of birth</label>
+    <input name="dob">
+    <label>National ID / SSN</label>
+    <input name="ssn">
+    <label>Medical note</label>
+    <textarea name="medical_note"></textarea>
+    <button type="submit">Store Profile</button>
+  </form>
+  {% if message %}
+  <p><strong>{{ message }}</strong></p>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h3>Publicly visible profiles</h3>
+  <table>
+    <thead>
+      <tr><th>Name</th><th>Email</th><th>DOB</th><th>SSN</th><th>Medical Note</th></tr>
+    </thead>
+    <tbody>
+      {% for p in profiles %}
+      <tr>
+        <td>{{ p.name }}</td>
+        <td>{{ p.email }}</td>
+        <td>{{ p.dob }}</td>
+        <td>{{ p.ssn }}</td>
+        <td>{{ p.medical_note }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5">No profiles submitted yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

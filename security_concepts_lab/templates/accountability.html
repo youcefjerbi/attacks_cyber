@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card warn">
+  <h2>Accountability Violation</h2>
+  <p>Tickets can be deleted, but there is no actor, timestamp, or reason logged anywhere.</p>
+</div>
+
+<div class="card">
+  <h3>Delete ticket</h3>
+  <form method="post">
+    <label>Ticket ID</label>
+    <input name="ticket_id" required>
+    <button type="submit">Delete Ticket</button>
+  </form>
+  {% if message %}
+  <p><strong>{{ message }}</strong></p>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h3>Open tickets</h3>
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Title</th></tr>
+    </thead>
+    <tbody>
+      {% for t in tickets %}
+      <tr><td>{{ t.id }}</td><td>{{ t.title }}</td></tr>
+      {% else %}
+      <tr><td colspan="2">No open tickets.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h3>Audit log (should contain evidence, but does not)</h3>
+  {% if audit_log %}
+    <ul>
+      {% for entry in audit_log %}
+      <li>{{ entry }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p><strong>Empty audit trail.</strong></p>
+  {% endif %}
+</div>
+{% endblock %}

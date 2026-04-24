@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Manual Diffie-Hellman Exchange</h2>
+  <form method="post">
+    <label>Prime modulus p</label>
+    <input name="p" value="{{ p }}">
+    <label>Generator g</label>
+    <input name="g" value="{{ g }}">
+    <label>Alice private value a</label>
+    <input name="a" value="{{ a }}">
+    <label>Bob private value b</label>
+    <input name="b" value="{{ b }}">
+    <button type="submit">Compute Exchange</button>
+  </form>
+</div>
+
+{% if error %}
+<div class="card warn">
+  <strong>{{ error }}</strong>
+</div>
+{% endif %}
+
+{% if result %}
+<div class="card">
+  <h3>Step 1: Public values to send</h3>
+  <p><code>A = g^a mod p = {{ g }}^{{ a }} mod {{ p }} = {{ result.alice_public }}</code></p>
+  <p><code>B = g^b mod p = {{ g }}^{{ b }} mod {{ p }} = {{ result.bob_public }}</code></p>
+</div>
+
+<div class="card">
+  <h3>Step 2: Shared secret computed independently</h3>
+  <p><code>s_alice = B^a mod p = {{ result.bob_public }}^{{ a }} mod {{ p }} = {{ result.alice_shared }}</code></p>
+  <p><code>s_bob = A^b mod p = {{ result.alice_public }}^{{ b }} mod {{ p }} = {{ result.bob_shared }}</code></p>
+</div>
+
+<div class="card {% if result.match %}ok{% else %}warn{% endif %}">
+  <h3>Result</h3>
+  {% if result.match %}
+    <p><strong>Success:</strong> both sides derived the same shared secret <code>{{ result.alice_shared }}</code>.</p>
+  {% else %}
+    <p><strong>Mismatch:</strong> shared values differ, check your inputs.</p>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

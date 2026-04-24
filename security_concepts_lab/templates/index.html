@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Concept Coverage</h2>
+  <p>Each page demonstrates one concrete security principle violation in an intentionally unsafe local scenario.</p>
+  <ul>
+    <li><strong>Confidentiality</strong>: sensitive payroll exposed to everyone.</li>
+    <li><strong>Integrity</strong>: unauthorized user can modify grades.</li>
+    <li><strong>Availability</strong>: anyone can force maintenance mode.</li>
+    <li><strong>Authenticity</strong>: identity accepted from spoofable header.</li>
+    <li><strong>Accountability</strong>: destructive actions are not logged.</li>
+    <li><strong>Privacy</strong>: excessive personal data collection + public exposure.</li>
+  </ul>
+</div>
+
+<div class="card warn">
+  <h3>Safety</h3>
+  <p>Run locally only on <code>127.0.0.1</code>. This lab is intentionally insecure for education.</p>
+</div>
+{% endblock %}

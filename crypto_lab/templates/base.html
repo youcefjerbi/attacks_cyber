@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crypto Lab</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem auto; max-width: 980px; line-height: 1.45; }
+    .card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+    .note { border-left: 4px solid #2d7; padding-left: 0.75rem; }
+    .warn { border-left: 4px solid #c0392b; padding-left: 0.75rem; }
+    code, pre { background: #f7f7f7; border-radius: 4px; }
+    code { padding: 0.2rem 0.35rem; }
+    pre { padding: 0.7rem; overflow-x: auto; white-space: pre-wrap; word-break: break-word; }
+    textarea, input { width: 100%; margin-bottom: 0.5rem; }
+    textarea { min-height: 130px; }
+    button { padding: 0.45rem 0.8rem; margin-right: 0.5rem; }
+    a { margin-right: 0.8rem; }
+  </style>
+</head>
+<body>
+  <h1>Symmetric vs Asymmetric Encryption Lab</h1>
+  <p>
+    <a href="{{ url_for('home') }}">Home</a>
+    <a href="{{ url_for('symmetric') }}">Symmetric</a>
+    <a href="{{ url_for('asymmetric') }}">Asymmetric</a>
+    <a href="{{ url_for('reset') }}">Reset Keys</a>
+  </p>
+  {% block content %}{% endblock %}
+</body>
+</html>

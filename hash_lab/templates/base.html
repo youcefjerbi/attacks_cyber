@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hashing Lab</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem auto; max-width: 980px; line-height: 1.45; }
+    .card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+    .note { border-left: 4px solid #2d7; padding-left: 0.75rem; }
+    .warn { border-left: 4px solid #c0392b; padding-left: 0.75rem; }
+    a { margin-right: 0.8rem; }
+    textarea { width: 100%; min-height: 120px; }
+    button { padding: 0.45rem 0.8rem; margin-right: 0.4rem; }
+    code, pre { background: #f7f7f7; border-radius: 4px; }
+    code { padding: 0.2rem 0.35rem; }
+    pre { padding: 0.7rem; overflow-x: auto; white-space: pre-wrap; word-break: break-word; }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.6rem; }
+    th, td { border: 1px solid #ddd; text-align: left; padding: 0.45rem; }
+  </style>
+</head>
+<body>
+  <h1>Hashing and AES-CBC Lab</h1>
+  <p>
+    <a href="{{ url_for('home') }}">Home</a>
+    <a href="{{ url_for('hash_lab') }}">SHA-2 / SHA-3 Hashing</a>
+    <a href="{{ url_for('aes_cbc_lab') }}">AES-CBC Encryption</a>
+  </p>
+  {% block content %}{% endblock %}
+</body>
+</html>

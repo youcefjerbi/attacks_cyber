@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card note">
+  <h2>What this lab teaches</h2>
+  <ul>
+    <li><strong>SHA-2 / SHA-3</strong> are hash functions (one-way digest).</li>
+    <li><strong>AES-CBC</strong> is encryption (two-way with key + IV), not hashing.</li>
+    <li>Hash output is fixed length and not meant to be decrypted.</li>
+    <li>Encryption output can be decrypted only with the correct key and IV.</li>
+  </ul>
+</div>
+
+<div class="card warn">
+  <h3>Important clarification</h3>
+  <p>There is no "AES-CBC hash function". AES-CBC belongs to symmetric encryption modes.</p>
+</div>
+{% endblock %}

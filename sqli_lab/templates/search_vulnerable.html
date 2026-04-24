@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card danger">
+  <h2>User Search - Vulnerable</h2>
+  <form method="get">
+    <label>Search username</label>
+    <input name="q" value="{{ term }}">
+    <button type="submit">Search</button>
+  </form>
+</div>
+
+<div class="card">
+  <h3>Executed query (unsafe)</h3>
+  <code>{{ query }}</code>
+</div>
+
+<div class="card">
+  <h3>Results</h3>
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Username</th><th>Role</th></tr>
+    </thead>
+    <tbody>
+      {% for row in results %}
+      <tr>
+        <td>{{ row.id }}</td>
+        <td>{{ row.username }}</td>
+        <td>{{ row.role }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="3">No results</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

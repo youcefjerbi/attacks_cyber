@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card note">
+  <h2>Symmetric Encryption (Shared Key)</h2>
+  <p>Both encryption and decryption use the same key.</p>
+  <p><strong>Current shared key:</strong></p>
+  <pre>{{ shared_key }}</pre>
+</div>
+
+<div class="card">
+  <h3>Encrypt message with shared key</h3>
+  <form method="post">
+    <input type="hidden" name="action" value="encrypt">
+    <label>Plaintext</label>
+    <textarea name="message" placeholder="Type a message">{{ message }}</textarea>
+    <button type="submit">Encrypt</button>
+  </form>
+  {% if encrypted %}
+    <p><strong>Ciphertext token:</strong></p>
+    <pre>{{ encrypted }}</pre>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h3>Decrypt token with the same shared key</h3>
+  <form method="post">
+    <input type="hidden" name="action" value="decrypt">
+    <label>Ciphertext token</label>
+    <textarea name="token" placeholder="Paste ciphertext token">{{ token_input }}</textarea>
+    <button type="submit">Decrypt</button>
+  </form>
+  {% if decrypted %}
+    <p><strong>Decrypted plaintext:</strong></p>
+    <pre>{{ decrypted }}</pre>
+  {% endif %}
+  {% if error %}
+    <p><strong>{{ error }}</strong></p>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card safe">
+  <h2>Login - Safe</h2>
+  <form method="post">
+    <label>Username</label>
+    <input name="username" required>
+    <label>Password</label>
+    <input name="password" required>
+    <button type="submit">Sign in</button>
+  </form>
+  {% if message %}
+    <p><strong>{{ message }}</strong></p>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h3>Prepared query</h3>
+  <code>{{ query }}</code>
+</div>
+{% endblock %}

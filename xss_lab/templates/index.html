@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>About this lab</h2>
+  <p>This app demonstrates basic XSS patterns for defensive learning in a local test environment.</p>
+  <ul>
+    <li><strong>Reflected XSS</strong>: user input echoed in the response.</li>
+    <li><strong>Stored XSS</strong>: user input saved and rendered later.</li>
+    <li><strong>Safe variants</strong>: output is escaped before rendering.</li>
+  </ul>
+</div>
+
+<div class="card danger">
+  <h3>Safety rules</h3>
+  <ul>
+    <li>Run only on your own machine with <code>127.0.0.1</code>.</li>
+    <li>Never expose this app to the internet.</li>
+    <li>Use only test payloads and fake data.</li>
+  </ul>
+</div>
+{% endblock %}

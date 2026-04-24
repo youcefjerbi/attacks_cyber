@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>About this lab</h2>
+  <p>This app demonstrates SQL injection in controlled local scenarios and how parameterized queries prevent it.</p>
+  <ul>
+    <li><strong>Login vulnerable</strong>: raw string concatenation in SQL.</li>
+    <li><strong>Login safe</strong>: placeholders with bound parameters.</li>
+    <li><strong>Search vulnerable</strong>: untrusted term concatenated into query.</li>
+    <li><strong>Search safe</strong>: parameterized <code>LIKE</code> query.</li>
+  </ul>
+</div>
+
+<div class="card danger">
+  <h3>Safety rules</h3>
+  <ul>
+    <li>Use only on your own machine.</li>
+    <li>Keep the server bound to <code>127.0.0.1</code>.</li>
+    <li>Do not test against systems you do not own.</li>
+  </ul>
+</div>
+{% endblock %}

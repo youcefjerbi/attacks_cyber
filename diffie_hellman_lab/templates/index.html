@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Concrete Diffie-Hellman flow</h2>
+  <ol>
+    <li>Public parameters: prime <code>p</code> and generator <code>g</code>.</li>
+    <li>Alice private value <code>a</code>, Bob private value <code>b</code>.</li>
+    <li>Alice sends <code>A = g^a mod p</code>, Bob sends <code>B = g^b mod p</code>.</li>
+    <li>Alice computes <code>s = B^a mod p</code>, Bob computes <code>s = A^b mod p</code>.</li>
+    <li>Both obtain the same shared secret <code>s</code>.</li>
+  </ol>
+</div>
+
+<div class="card ok">
+  <h3>Why it matters</h3>
+  <p>
+    Alice and Bob agree on a shared secret over an insecure channel without sending that secret directly.
+  </p>
+</div>
+
+<div class="card warn">
+  <h3>Real-world note</h3>
+  <p>
+    Real systems use large standardized groups (or ECDH), plus authentication to prevent man-in-the-middle attacks.
+  </p>
+</div>
+{% endblock %}

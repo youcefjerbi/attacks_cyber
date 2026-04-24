@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card warn">
+  <h2>Availability Violation</h2>
+  <p>Any visitor can toggle maintenance mode, making the service unavailable for everyone else.</p>
+</div>
+
+<div class="card">
+  <h3>Customer portal status</h3>
+  {% if maintenance_mode %}
+    <p><strong>Service unavailable:</strong> portal is in maintenance mode.</p>
+  {% else %}
+    <p><strong>Service available:</strong> portal is responding normally.</p>
+  {% endif %}
+  <form method="post">
+    <button type="submit">Toggle Maintenance Mode</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Random Demonstration Run</h2>
+  <p>Generated a random Alice/Bob exchange using a classroom-size prime.</p>
+  <p><code>p = {{ p }}, g = {{ g }}</code></p>
+  <p><code>a = {{ a }}</code>, <code>b = {{ b }}</code></p>
+  <p><code>A = {{ alice_public }}</code>, <code>B = {{ bob_public }}</code></p>
+  <p><code>s_alice = {{ alice_shared }}</code></p>
+  <p><code>s_bob = {{ bob_shared }}</code></p>
+</div>
+
+<div class="card {% if alice_shared == bob_shared %}ok{% else %}warn{% endif %}">
+  {% if alice_shared == bob_shared %}
+    <strong>Shared secret match confirmed.</strong>
+  {% else %}
+    <strong>Unexpected mismatch.</strong>
+  {% endif %}
+</div>
+{% endblock %}

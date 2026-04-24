@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card note">
+  <h2>AES-CBC Encryption Demo</h2>
+  <p>This section demonstrates encryption/decryption behavior, not hashing.</p>
+</div>
+
+<div class="card">
+  <h3>Encrypt</h3>
+  <form method="post">
+    <input type="hidden" name="action" value="encrypt">
+    <label>Plaintext</label><br>
+    <textarea name="text" placeholder="Message to encrypt">{{ text }}</textarea><br>
+    <button type="submit">Encrypt with AES-CBC</button>
+  </form>
+  {% if enc_output %}
+    <p><strong>Ciphertext (Base64):</strong></p>
+    <pre>{{ enc_output }}</pre>
+    <p><strong>Key (Base64):</strong></p>
+    <pre>{{ key_b64 }}</pre>
+    <p><strong>IV (Base64):</strong></p>
+    <pre>{{ iv_b64 }}</pre>
+  {% endif %}
+</div>
+
+<div class="card warn">
+  <h3>Decrypt trial</h3>
+  <p>
+    This demo generates a fresh key and IV per request. If you decrypt in a separate request,
+    it should fail, which illustrates that encryption needs the exact same key + IV to recover plaintext.
+  </p>
+  <form method="post">
+    <input type="hidden" name="action" value="decrypt">
+    <label>Ciphertext (Base64)</label><br>
+    <textarea name="ciphertext" placeholder="Paste Base64 ciphertext">{{ decrypt_input }}</textarea><br>
+    <button type="submit">Attempt Decrypt</button>
+  </form>
+  {% if dec_output %}
+    <p><strong>Plaintext:</strong></p>
+    <pre>{{ dec_output }}</pre>
+  {% endif %}
+  {% if error %}
+    <p><strong>{{ error }}</strong></p>
+  {% endif %}
+</div>
+{% endblock %}

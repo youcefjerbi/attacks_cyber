@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQLi Lab</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem auto; max-width: 920px; line-height: 1.5; }
+    .card { border: 1px solid #ddd; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+    .danger { border-left: 4px solid #c0392b; padding-left: 0.75rem; }
+    .safe { border-left: 4px solid #27ae60; padding-left: 0.75rem; }
+    code { background: #f7f7f7; padding: 0.2rem 0.35rem; border-radius: 4px; }
+    input { width: 100%; margin-bottom: 0.5rem; }
+    button { padding: 0.45rem 0.8rem; }
+    a { margin-right: 0.8rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+    th, td { border: 1px solid #ddd; padding: 0.4rem; text-align: left; }
+  </style>
+</head>
+<body>
+  <h1>SQL Injection Lab (Local)</h1>
+  <p>
+    <a href="{{ url_for('home') }}">Home</a>
+    <a href="{{ url_for('login_vulnerable') }}">Login Vulnerable</a>
+    <a href="{{ url_for('login_safe') }}">Login Safe</a>
+    <a href="{{ url_for('search_vulnerable') }}">Search Vulnerable</a>
+    <a href="{{ url_for('search_safe') }}">Search Safe</a>
+    <a href="{{ url_for('reset') }}">Reset DB</a>
+  </p>
+  {% block content %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card danger">
+  <h2>Login - Vulnerable</h2>
+  <form method="post">
+    <label>Username</label>
+    <input name="username" required>
+    <label>Password</label>
+    <input name="password" required>
+    <button type="submit">Sign in</button>
+  </form>
+  {% if message %}
+    <p><strong>{{ message }}</strong></p>
+  {% endif %}
+</div>
+
+{% if query %}
+<div class="card">
+  <h3>Executed query (unsafe)</h3>
+  <code>{{ query }}</code>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card danger">
+  <h2>Stored XSS - Vulnerable</h2>
+  <p>Comments are rendered as raw HTML on purpose.</p>
+  <form method="post" action="{{ url_for('stored_add') }}">
+    <label for="comment">New comment</label><br>
+    <textarea id="comment" name="comment" maxlength="500"></textarea><br>
+    <button type="submit">Save Comment</button>
+  </form>
+  <form method="post" action="{{ url_for('stored_reset') }}">
+    <button type="submit">Reset Comments</button>
+  </form>
+</div>
+
+<div class="card">
+  <h3>Stored comments (unsafe)</h3>
+  <ul>
+    {% for item in comments %}
+      <li>{{ item|safe }}</li>
+    {% else %}
+      <li>No comments yet.</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

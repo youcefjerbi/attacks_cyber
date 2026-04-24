@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card danger">
+  <h2>Reflected XSS - Vulnerable</h2>
+  <p>This page intentionally renders your input as HTML.</p>
+  <form method="get" action="{{ url_for('reflected_vulnerable') }}">
+    <label for="q">Try payload:</label><br>
+    <input id="q" name="q" style="width:100%;" value="{{ request.args.get('q', '')|safe }}">
+    <button type="submit">Render</button>
+  </form>
+</div>
+
+<div class="card">
+  <h3>Rendered Output (unsafe)</h3>
+  <div>{{ query|safe }}</div>
+</div>
+{% endblock %}
